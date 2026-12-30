@@ -33,5 +33,11 @@ pipeline {
                 }
             }
         }
+        stage('Deploy image') {
+            steps {
+                sh 'docker rm -f tp4 || true'
+                sh 'docker run -d --name tp4 -p 8082:80 $registry:$BUILD_NUMBER'
+            }
+        }
     }
 }
